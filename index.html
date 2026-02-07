@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santa | Sip the Celebration</title>
+    <meta name="description" content="Santa is a modern premium drink crafted for moments worth celebrating.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="decorative-background">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar reveal-on-scroll">
+        <div class="logo">Santa</div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#flavors">Flavors</a>
+            <a href="#story">Story</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <a href="#flavors" class="btn btn-sm">Get Santa</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-text-animate">Sip the <span class="text-blueberry">Celebration.</span></h1>
+            <p class="subheading hero-text-animate" style="transition-delay: 0.1s;">Santa is a modern premium drink
+                crafted for moments worth celebrating.</p>
+            <div class="cta-group hero-text-animate" style="transition-delay: 0.2s;">
+                <a href="#flavors" class="btn btn-primary">Explore Flavors</a>
+                <a href="#story" class="btn btn-secondary">Our Story</a>
+            </div>
+        </div>
+        <div class="hero-image-container">
+            <!-- ID for JS targeting -->
+            <img src="images/blue berry.jpeg" alt="Santa Blueberry Flavor" class="hero-img" id="hero-bottle">
+        </div>
+    </section>
+
+    <!-- Flavors Section -->
+    <section id="flavors" class="flavors-section reveal-on-scroll">
+        <div class="container">
+            <h2 class="section-title">Our Collection</h2>
+            <div class="flavor-grid">
+                <!-- Strawberry Bliss -->
+                <div class="flavor-card">
+                    <div class="card-image">
+                        <img src="images/strawberry.jpeg" alt="Strawberry Bliss">
+                    </div>
+                    <h3><span class="text-strawberry">Strawberry</span> Bliss</h3>
+                    <p>A smooth, refreshing burst of ripe strawberries with a festive finish.</p>
+                </div>
+
+                <!-- Lemon Zest -->
+                <div class="flavor-card">
+                    <div class="card-image">
+                        <img src="images/lemon.jpeg" alt="Lemon Zest">
+                    </div>
+                    <h3><span class="text-lemon">Lemon</span> Zest</h3>
+                    <p>Bright citrus notes balanced with a crisp, clean taste.</p>
+                </div>
+
+                <!-- Blueberry Noir -->
+                <div class="flavor-card">
+                    <div class="card-image">
+                        <img src="images/blue berry.jpeg" alt="Blueberry Noir">
+                    </div>
+                    <h3><span class="text-blueberry">Blueberry</span> Noir</h3>
+                    <p>Deep berry richness crafted for a bold, premium experience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Story Section -->
+    <section id="story" class="story-section reveal-on-scroll">
+        <div class="container two-col">
+            <div class="story-content">
+                <h2>More Than a Drink</h2>
+                <p>Santa is more than a drink — it’s a feeling. Designed with modern taste and festive energy, Santa
+                    brings people together through flavor, freshness, and style.</p>
+            </div>
+            <div class="story-image">
+                <img src="images/blue berry.jpeg" alt="Santa Bottle Decorative" class="decorative-img"
+                    id="story-bottle">
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="cta-full reveal-on-scroll">
+        <h2>Find Your Flavor. <span class="text-lemon">Feel the Festive.</span></h2>
+        <a href="#" class="btn btn-primary">Get Santa</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="reveal-on-scroll">
+        <div class="container footer-content">
+            <div class="footer-brand">Santa</div>
+            <div class="footer-links">
+                <a href="#">Home</a>
+                <a href="#flavors">Flavors</a>
+                <a href="#story">Story</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <div class="divider"></div>
+            <p>&copy; 2026 Santa Beverages. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Motion Script -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

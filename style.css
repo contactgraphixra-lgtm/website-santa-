@@ -1,0 +1,596 @@
+/* CSS Variables & Setup */
+:root {
+    /* Refined Warm Brand Identity */
+
+    /* Base Palette */
+    --bg-warm-cream: #F5F1EA;
+    /* Matches bottle background visual */
+    --bg-off-white: #FFFCF9;
+    --text-charcoal: #3E3B36;
+    /* Deep Warm Brown */
+    --text-body: #635D56;
+
+    /* Controlled Accents (Soft & Muted) */
+    --accent-strawberry: #C85A5A;
+    /* Soft berry red */
+    --accent-lemon: #E6B86A;
+    /* Muted citrus */
+    --accent-blueberry: #6A7B9C;
+    /* Calm purple-blue */
+
+    /* UI Colors */
+    --card-bg: var(--bg-off-white);
+    --border-soft: rgba(62, 59, 54, 0.05);
+
+    --white: #FFFFFF;
+
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Inter', sans-serif;
+
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 4rem;
+    --spacing-xl: 8rem;
+
+    --container-width: 1200px;
+    --header-height: 80px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    background-color: var(--bg-warm-cream);
+    background-image: radial-gradient(circle at 50% 30%, #FFFDF9 0%, var(--bg-warm-cream) 70%);
+    background-attachment: fixed;
+    color: var(--text-charcoal);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: opacity 0.3s ease;
+}
+
+/* Accent Utilities */
+.text-strawberry {
+    color: var(--accent-strawberry);
+}
+
+.text-lemon {
+    color: var(--accent-lemon);
+}
+
+.text-blueberry {
+    color: var(--accent-blueberry);
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    /* Rounded friendly feel */
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-size: 1rem;
+    transition: all 0.4s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary {
+    background-color: var(--text-charcoal);
+    color: var(--white);
+    border: 1px solid var(--text-charcoal);
+}
+
+.btn-primary:hover {
+    background-color: #222;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(62, 59, 54, 0.2);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--text-charcoal);
+    border: 1px solid var(--text-charcoal);
+}
+
+.btn-secondary:hover {
+    background-color: rgba(62, 59, 54, 0.05);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--brand-primary);
+    border: 1px solid var(--brand-primary);
+}
+
+.btn-secondary:hover {
+    background-color: rgba(62, 59, 54, 0.05);
+    /* Very subtle charcoal tint */
+    color: var(--brand-primary);
+}
+
+.btn-sm {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.9rem;
+}
+
+/* Decorative Background Blobs */
+.decorative-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    /* Increased blur for softness */
+    opacity: var(--blob-opacity);
+    animation: floatBlob 25s infinite ease-in-out alternate;
+}
+
+.blob-1 {
+    width: 600px;
+    height: 600px;
+    background: var(--accent-blueberry);
+    top: -10%;
+    right: -10%;
+    animation-delay: 0s;
+}
+
+.blob-2 {
+    width: 500px;
+    height: 500px;
+    background: var(--accent-strawberry);
+    bottom: 10%;
+    left: -10%;
+    animation-delay: -5s;
+}
+
+.blob-3 {
+    width: 400px;
+    height: 400px;
+    background: var(--accent-lemon);
+    top: 40%;
+    right: 20%;
+    opacity: 0.2;
+    animation-delay: -10s;
+}
+
+@keyframes floatBlob {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        transform: translate(40px, 40px) scale(1.05);
+        /* reduced movement */
+    }
+}
+
+/* Animations Hooks */
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1.2s ease-out, transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.hero-text-animate {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.hero-text-animate.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Navigation */
+.navbar {
+    height: var(--header-height);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(253, 251, 247, 0.85);
+    /* Warmer, more transparent */
+    backdrop-filter: blur(12px);
+    z-index: 1000;
+    transition: box-shadow 0.3s ease;
+}
+
+.navbar.scrolled {
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.nav-links {
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+.nav-links a {
+    font-weight: 500;
+    font-size: 1rem;
+    color: var(--text-muted);
+}
+
+.nav-links a:hover {
+    color: var(--text-dark);
+    transform: translateY(-1px);
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    padding-top: var(--header-height);
+    position: relative;
+    overflow: hidden;
+    /* Ambient Glow Support */
+    background: radial-gradient(circle at 75% 50%,
+            var(--hero-ambient-color, transparent) 0%,
+            transparent 60%);
+    transition: background 1s ease;
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 50%;
+    z-index: 2;
+    padding-right: var(--spacing-md);
+}
+
+.hero h1 {
+    font-size: 5rem;
+    /* Larger for impact */
+    margin-bottom: var(--spacing-sm);
+    color: var(--text-dark);
+}
+
+.subheading {
+    font-size: 1.35rem;
+    color: var(--text-muted);
+    margin-bottom: var(--spacing-md);
+    max-width: 450px;
+}
+
+.cta-group {
+    display: flex;
+    gap: 1.5rem;
+    /* More space */
+}
+
+.hero-image-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    /* Centered in its half, but offset via JS possibly */
+    align-items: center;
+    height: 100%;
+    perspective: 1000px;
+    /* For 3D tilt */
+}
+
+.hero-img {
+    max-height: 80vh;
+    object-fit: contain;
+    /* Ultra-soft grounded shadow for cut-out effect */
+    filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.08));
+    will-change: transform;
+}
+
+/* Flavors Section (Layout Fix) */
+.flavors-section {
+    padding: var(--spacing-xl) 0;
+    position: relative;
+    z-index: 1;
+    /* Removed background colors to blend with body */
+}
+
+.section-title {
+    text-align: center;
+    font-size: 3rem;
+    margin-bottom: var(--spacing-xl);
+    color: var(--text-charcoal);
+}
+
+/* Responsive Grid Implementation */
+.flavor-grid {
+    display: grid;
+    /* Auto-fit creates columns based on min width */
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--spacing-md);
+    width: 100%;
+}
+
+.flavor-card {
+    background-color: var(--card-bg);
+    padding: var(--spacing-lg) var(--spacing-sm);
+    border-radius: 20px;
+    text-align: center;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    cursor: pointer;
+    border: 1px solid var(--border-soft);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Ensure no overflow issues */
+    height: 100%;
+}
+
+.flavor-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+}
+
+/* Specific Accent hovers handled via JS or specific classes if needed */
+
+.card-image {
+    height: 300px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--spacing-md);
+}
+
+.card-image img {
+    max-height: 100%;
+    /* Ensure image scales down but never exceeds container */
+    max-width: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.08));
+    transition: transform 0.5s ease;
+}
+
+.flavor-card:hover .card-image img {
+    transform: scale(1.05);
+}
+
+.flavor-card h3 {
+    font-size: 1.75rem;
+    margin-bottom: var(--spacing-xs);
+    color: var(--text-charcoal);
+}
+
+.flavor-card p {
+    color: var(--text-body);
+    font-size: 1rem;
+    max-width: 90%;
+}
+
+/* Brand Story Section */
+.story-section {
+    padding: var(--spacing-xl) 0;
+}
+
+.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: var(--spacing-xl);
+}
+
+.story-content h2 {
+    font-size: 3.5rem;
+    margin-bottom: var(--spacing-md);
+    color: var(--text-main);
+}
+
+.story-content p {
+    font-size: 1.25rem;
+    color: var(--text-body);
+    max-width: 500px;
+}
+
+.story-image {
+    display: flex;
+    justify-content: center;
+}
+
+.decorative-img {
+    max-height: 450px;
+    opacity: 0.9;
+    transform: rotate(8deg);
+    transition: transform 1s ease;
+}
+
+/* CTA Full Section */
+.cta-full {
+    padding: var(--spacing-xl) 0;
+    text-align: center;
+    /* Background handled by utility class in HTML */
+    position: relative;
+    z-index: 1;
+}
+
+.cta-full h2 {
+    font-size: 3.5rem;
+    margin-bottom: var(--spacing-md);
+    color: var(--text-main);
+}
+
+/* Footer */
+footer {
+    padding: var(--spacing-lg) 0 var(--spacing-md);
+    background-color: var(--white);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-md);
+}
+
+.footer-brand {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.footer-links {
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+.footer-links a {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.footer-bottom {
+    text-align: center;
+}
+
+.divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.1), transparent);
+    margin-bottom: var(--spacing-md);
+}
+
+.footer-bottom p {
+    font-size: 0.8rem;
+    color: #999;
+}
+
+/* Responsive Design */
+@media (max-width: 968px) {
+    .hero h1 {
+        font-size: 3.5rem;
+    }
+
+    .flavor-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .flavor-card:nth-child(2) {
+        transform: none;
+        /* Remove stagger on smaller grids */
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 0 var(--spacing-sm);
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .hero {
+        flex-direction: column;
+        justify-content: center;
+        height: auto;
+        min-height: 100vh;
+        padding-top: calc(var(--header-height) + 3rem);
+        text-align: center;
+    }
+
+    .hero-content {
+        max-width: 100%;
+        margin-bottom: var(--spacing-xl);
+        padding-right: 0;
+    }
+
+    .hero h1 {
+        font-size: 3.5rem;
+    }
+
+    .subheading {
+        margin: 0 auto var(--spacing-md);
+    }
+
+    .cta-group {
+        justify-content: center;
+    }
+
+    .hero-image-container {
+        pointer-events: none;
+        /* Disable tilt interactions on mobile usually */
+    }
+
+    .hero-img {
+        max-height: 50vh;
+    }
+
+    .flavor-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .two-col {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .story-content p {
+        margin: 0 auto;
+    }
+
+    .story-section {
+        padding-bottom: 0;
+    }
+
+    .story-image {
+        margin-top: var(--spacing-lg);
+    }
+
+    .footer-content {
+        flex-direction: column;
+        gap: var(--spacing-md);
+    }
+}
